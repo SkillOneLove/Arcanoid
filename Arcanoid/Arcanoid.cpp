@@ -1,12 +1,8 @@
-﻿// Arcanoid.cpp: определяет точку входа для приложения.
-//
-
 #include "Arcanoid.h"
+#include "Game.h"
 
-using namespace std;
-
-int main()
-{
-	cout << "Hello CMake." << endl;
-	return 0;
+int main() {
+    Game game;
+    game.run();
+    return 0;
 }
