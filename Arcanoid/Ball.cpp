@@ -1,6 +1,7 @@
 #include "Ball.h"
 #include "Paddle.h"
 #include "Constants.h"
+#include <algorithm>
 #include <cmath>
 #include <random>
 

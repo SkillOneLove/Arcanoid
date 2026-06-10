@@ -25,7 +25,7 @@ void Paddle::draw(sf::RenderWindow& window) const {
 }
 
 void Paddle::changeWidth(float factor) {
-    float newWidth = std::clamp(shape.getSize().x * factor, 70.f, 260.f);
+    float newWidth = std::clamp(shape.getSize().x * factor, Const::MinPaddleWidth, Const::MaxPaddleWidth);
     shape.setSize({newWidth, Const::PaddleHeight});
     shape.setOrigin(newWidth / 2.f, Const::PaddleHeight / 2.f);
 }

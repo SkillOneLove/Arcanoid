@@ -1,5 +1,6 @@
 #pragma once
 #include <SFML/Graphics.hpp>
+#include <memory>
 #include <vector>
 #include "Paddle.h"
 #include "Ball.h"
@@ -11,6 +12,18 @@ public:
     Game();
     void run();
 
+    void addScore(int delta);
+    void spawnBonus(std::unique_ptr<Bonus> bonus);
+
+    void growPaddle();
+    void shrinkPaddle();
+    void speedUpBalls();
+    void slowDownBalls();
+    void makePaddleSticky();
+    void enableOneTimeBottom();
+    void randomizeBalls();
+    void addSecondBall();
+
 private:
     sf::RenderWindow window;
     sf::Font font;
@@ -18,8 +31,8 @@ private:
 
     Paddle paddle;
     std::vector<Ball> balls;
-    std::vector<Block> blocks;
-    std::vector<Bonus> bonuses;
+    std::vector<std::unique_ptr<Block>> blocks;
+    std::vector<std::unique_ptr<Bonus>> bonuses;
 
     int score = 0;
     int misses = 0;
@@ -31,14 +44,13 @@ private:
     void draw();
 
     void createLevel();
+    void restartGame();
     void updateBalls(float dt);
     void updateBonuses(float dt);
     void handleBallWalls(Ball& ball);
     void handleBallPaddle(Ball& ball);
     void handleBallBlocks(Ball& ball);
     void handleBallBallCollisions();
-    void applyBonus(BonusType type);
-    void addSecondBall();
     void removeDeadObjects();
     void resetAfterMiss();
     void updateText();

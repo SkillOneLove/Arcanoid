@@ -1,36 +1,31 @@
 #pragma once
 #include <SFML/Graphics.hpp>
-#include <optional>
+#include <memory>
 #include "Bonus.h"
 
-enum class BlockType {
-    Unbreakable,
-    Normal,
-    WithBonus,
-    SpeedUp,
-    Health
-};
+class Ball;
+class Game;
 
 class Block {
 public:
-    Block(sf::Vector2f position, BlockType type, int health = 1, std::optional<BonusType> bonus = std::nullopt);
+    Block(sf::Vector2f position, sf::Color color, int health = 1);
+    virtual ~Block() = default;
 
     void draw(sf::RenderWindow& window) const;
-    bool hit();
+    virtual void hit(Ball& ball, Game& game);
     bool isDestroyed() const;
-    bool isUnbreakable() const;
-    bool isSpeedUp() const;
-    bool hasBonus() const;
-    std::optional<BonusType> extractBonus();
+    virtual bool isLevelTarget() const;
     sf::Vector2f getCenter() const;
     sf::FloatRect getBounds() const;
 
-private:
+protected:
     sf::RectangleShape shape;
-    BlockType type;
     int health;
-    std::optional<BonusType> bonus;
     bool destroyed = false;
 
-    void updateColor();
+    virtual void onHit(Ball& ball, Game& game);
+    virtual void onDestroyed(Game& game);
+    virtual void updateAppearance();
 };
+
+std::unique_ptr<Block> createBlockForCell(int row, int col, sf::Vector2f position);
